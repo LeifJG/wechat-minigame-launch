@@ -21,16 +21,18 @@ metadata:
 1. 先明确目标：立项/上线排期、提审资料、物料规格核对、旧文档审计，还是发布前门禁。
 2. **不要一次读完全部资料**：先读本文件，再按当前目标只加载需要的 reference / template；做图/视频前必须先读 `references/material-specs.md`。
 3. 上线启动：复制 `templates/` 到项目 `docs/launch/`；把 `{{...}}` 全部替换为当前版本事实；建资质/备案状态表并立刻启动长周期项。
-4. 物料核对：按 `references/material-specs.md` 准备并逐项检查；运行 `python scripts/check_material_sizes.py <项目根>`（需 Pillow 与 ffprobe/FFPROBE），全绿再交付。
-5. 旧文档审计：运行 `python scripts/check_stale_docs.py --version <当前版本> [--allow <合法历史版本>] [--forbid "<旧表述>"]`，逐条改写后再复制到后台。
-6. 若目标含 PC 端：加读 `references/pc-wechat-notes.md`，按其中门禁验证键盘输入源与鼠标引导。
-7. 提交审核/发布前：逐项过 `references/launch-checklist.md`，打勾要附日期/证据；发布后保留旧构建备份并监控首日。
+4. **物料可以由 Agent 直接生成**：用户只要说清游戏名、卖点、已有截图/可运行包、风格、想要哪些图/视频、输出目录，Agent 就按 `references/agent-material-generation.md` 的提示模板与流程执行（先确认文案/版式/分镜 → 写可复跑生成/录制脚本 → 生成 → 逐项验收），用户不需要自己写脚本或学设计软件。做图/视频前先读 `references/material-specs.md`。
+5. 物料核对：按 `references/material-specs.md` 逐项检查；运行 `python scripts/check_material_sizes.py <项目根>`（需 Pillow 与 ffprobe/FFPROBE），全绿再交付。
+6. 旧文档审计：运行 `python scripts/check_stale_docs.py --version <当前版本> [--allow <合法历史版本>] [--forbid "<旧表述>"]`，逐条改写后再复制到后台。
+7. 若目标含 PC 端：加读 `references/pc-wechat-notes.md`，按其中门禁验证键盘输入源与鼠标引导。
+8. 提交审核/发布前：逐项过 `references/launch-checklist.md`，打勾要附日期/证据；发布后保留旧构建备份并监控首日。
 
 **红线**：不把真实 AppID/密钥/手机号/身份证号写进公开文档或截图；不宣称未实现能力；不照抄旧版本号/旧关卡数/旧功能声明；不把社区经验说成官方承诺。
 
 ## 何时使用
 
 - 新微信小游戏立项、上线排期、准备提审/发布、补齐素材或做发布前审计。
+- **想让 Agent 直接根据要求生成图标、分享图、推广图、游戏圈配图、扫码海报或实机视频/封面**：走 [references/agent-material-generation.md](references/agent-material-generation.md)，复制其中的提示词即可，无需自己写生成代码。
 - 旧项目要交接、复盘上线经验，或把过往项目踩过的坑搬到新项目。
 - 不适用于抖音/快手等其它平台；其 API、备案与审核规则另查（素材可复用一部分）。
 
@@ -109,7 +111,7 @@ metadata:
 
 ### 阶段 4：视觉物料（先读规格再制作）
 
-**做任何图/视频前，先读 [references/material-specs.md](references/material-specs.md)。** 关键硬规则：
+**想让 Agent 直接出图/出视频**：先读 [references/agent-material-generation.md](references/agent-material-generation.md)（含可直接复制的整包/单图/实机视频/游戏圈/更新版提示词与执行交付流程）；用户只要给游戏事实、截图/可运行包、风格与输出目录即可。**做任何图/视频前，先读 [references/material-specs.md](references/material-specs.md)。** 关键硬规则：
 
 - **按实际字节数验收**，不看资源管理器四舍五入 KB；宁严勿松：200KB→≤199,500B，80KB→≤80,000B，500KB→≤499,000B。
 - **三类素材别混**：
@@ -164,12 +166,14 @@ metadata:
 - **PC 端只改提示没修输入源**：Cocos 3.8.6 微信小游戏键盘源只在 Windows 微信非 devtools 启用；开发者工具/macOS 微信无键盘事件；必须自己接 `wx.onKeyDown/Up` + `window` 兜底，且测试用原始 `{key,code}` 驱动真实 `GameBootstrap`，不要只测 `app.onKeyDown({keyCode})`。
 - **PC 端只教键盘快捷键主操作**：若快捷键只朝当前面向释放，精准操作很难命中；必须把“鼠标按住主操作键拖动瞄准、对准后松手释放”放到教学/局内提示/按钮/玩法说明/暂停页第一顺位，快捷键降级为近身快速释放；快捷键/未拖动点击不收起引导（详见 `references/pc-wechat-notes.md`）。
 - **旧素材配新功能**：新版本改了 UI/玩法/PC 引导/榜单页签，宣传图和游戏圈更新卡没换 → 玩家预期不一致。
+- **让 Agent 直接出物料却没有护栏**：不让用户手写脚本不等于让模型乱画——实机截图/视频必须来自真实构建与真实对局；中文标题/卖点用代码排版渲染（图像模型只做无字背景）；先确认文案/版式/分镜再批量；脚本可复跑 + `check_material_sizes.py` 全绿；不得用假素材/未授权字体/素材补缺。
 
 ## 资源导航
 
 | 需要时 | 读这个 |
 |---|---|
 | 全部图片/视频尺寸、字节口径、交付表与验收规则 | [references/material-specs.md](references/material-specs.md) |
+| **让 Agent 直接按用户要求生成图片/视频物料**（提示词模板、执行流程、红线、交付自检） | [references/agent-material-generation.md](references/agent-material-generation.md) |
 | 分阶段上架检查清单（含状态表、门禁、证据） | [references/launch-checklist.md](references/launch-checklist.md) |
 | PC 微信/开发者工具键盘与鼠标瞄准引导的实战方案 | [references/pc-wechat-notes.md](references/pc-wechat-notes.md) |
 | 版本描述/审核备注/测试路径/玩家公告模板 | [templates/review-copy.md](templates/review-copy.md) |
